@@ -1,0 +1,19 @@
+const STYLES: Record<string, string> = {
+  sent: "bg-stone-100 text-stone-700",
+  viewed: "bg-amber-100 text-amber-800",
+  replied: "bg-emerald-100 text-emerald-800",
+};
+
+const LABELS: Record<string, string> = {
+  sent: "New",
+  viewed: "Viewed",
+  replied: "Replied",
+};
+
+export default function StatusBadge({ status }: { status: string }) {
+  return (
+    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STYLES[status] ?? STYLES.sent}`}>
+      {LABELS[status] ?? status}
+    </span>
+  );
+}
