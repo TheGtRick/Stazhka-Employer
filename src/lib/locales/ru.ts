@@ -171,7 +171,7 @@ export const ru: Record<string, string> = {
   "Candidates: {n}": "Кандидатов: {n}",
   "{a} of {b} skills": "{a} из {b} навыков",
   "View resume": "Открыть резюме",
-  "Email": "Написать",
+  "Send email": "Написать",
   "No candidates yet. Students appear here when they turn on “Visible to employers” in their profile.": "Кандидатов пока нет. Студенты появляются здесь, когда включают «Видно работодателям» в профиле.",
   "Account created. Check your email to confirm it, then sign in.": "Аккаунт создан. Подтвердите его по ссылке из письма, затем войдите.",
   "Meet motivated students and graduates who are ready for a first role.": "Находите мотивированных студентов и выпускников, готовых к первой работе.",

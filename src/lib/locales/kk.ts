@@ -171,7 +171,7 @@ export const kk: Record<string, string> = {
   "Candidates: {n}": "Үміткерлер: {n}",
   "{a} of {b} skills": "{b} дағдының {a}",
   "View resume": "Түйіндемені ашу",
-  "Email": "Хат жазу",
+  "Send email": "Хат жазу",
   "No candidates yet. Students appear here when they turn on “Visible to employers” in their profile.": "Әзірге үміткер жоқ. Студенттер профилінде «Жұмыс берушілерге көрінеді» параметрін қосқанда осында шығады.",
   "Account created. Check your email to confirm it, then sign in.": "Аккаунт құрылды. Хаттағы сілтеме арқылы растап, содан кейін кіріңіз.",
   "Meet motivated students and graduates who are ready for a first role.": "Алғашқы жұмысқа дайын белсенді студенттер мен түлектерді табыңыз.",
