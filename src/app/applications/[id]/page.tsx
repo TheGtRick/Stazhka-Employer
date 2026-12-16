@@ -9,6 +9,7 @@ import { openResume } from "@/lib/resume";
 import type { AppStatus } from "@/lib/types";
 import Chat from "@/components/Chat";
 import StatusBadge from "@/components/StatusBadge";
+import { translateKnown, useT } from "@/lib/i18n";
 
 const STATUSES: { key: AppStatus; label: string }[] = [
   { key: "sent", label: "New" },
@@ -19,6 +20,7 @@ const STATUSES: { key: AppStatus; label: string }[] = [
 export default function ApplicationPage() {
   const { id } = useParams<{ id: string }>();
   const { session } = useEmployer();
+  const { t, lang } = useT();
   const [app, setApp] = useState<any>(null);
   const [note, setNote] = useState("");
   const [saved, setSaved] = useState(false);
@@ -65,7 +67,7 @@ export default function ApplicationPage() {
   async function reject() {
     const text = reason.trim();
     if (!text) {
-      setError("Pick or write a short reason. The student will see it.");
+      setError(t("Pick or write a short reason. The student will see it."));
       return;
     }
     const { error } = await supabase
@@ -97,7 +99,7 @@ export default function ApplicationPage() {
   }
 
   if (error && !app) return <p className="text-sm text-red-600">{error}</p>;
-  if (!app) return <p className="text-sm text-stone-500">Loading…</p>;
+  if (!app) return <p className="text-sm text-stone-500">{t("Loading…")}</p>;
 
   const p = app.profiles ?? {};
   const skills = splitSkills(p.skills);
@@ -116,10 +118,10 @@ export default function ApplicationPage() {
                 {initials(p.full_name)}
               </div>
               <div className="min-w-0">
-                <h1 className="text-xl font-bold">{p.full_name || "Student"}</h1>
+                <h1 className="text-xl font-bold">{p.full_name || t("Student")}</h1>
                 {p.headline && <p className="text-sm">{p.headline}</p>}
                 <p className="text-sm text-stone-500">
-                  {[p.university, p.study_year, p.city].filter(Boolean).join(" · ")}
+                  {[p.university, p.study_year && t(p.study_year), p.city].filter(Boolean).join(" · ")}
                 </p>
                 {p.email && (
                   <a href={`mailto:${p.email}`} className="text-sm text-brand underline">
@@ -143,15 +145,15 @@ export default function ApplicationPage() {
 
             <div className="mt-5 flex items-center justify-between rounded-lg bg-stone-50 p-3">
               <div className="min-w-0 text-sm">
-                <div className="truncate font-medium">{app.resume_name ?? "No resume attached"}</div>
-                <div className="text-xs text-stone-500">Applied {fmtDate(app.created_at)}</div>
-                {app.viewed_at && <div className="text-xs text-stone-500">Viewed {fmtDate(app.viewed_at)}</div>}
-                {app.replied_at && <div className="text-xs text-stone-500">Replied {fmtDate(app.replied_at)}</div>}
-                {app.rejected_at && <div className="text-xs text-stone-500">Not selected {fmtDate(app.rejected_at)}</div>}
+                <div className="truncate font-medium">{app.resume_name ?? t("No resume attached")}</div>
+                <div className="text-xs text-stone-500">{t("Applied {date}", { date: fmtDate(app.created_at) })}</div>
+                {app.viewed_at && <div className="text-xs text-stone-500">{t("Viewed {date}", { date: fmtDate(app.viewed_at) })}</div>}
+                {app.replied_at && <div className="text-xs text-stone-500">{t("Replied {date}", { date: fmtDate(app.replied_at) })}</div>}
+                {app.rejected_at && <div className="text-xs text-stone-500">{t("Not selected {date}", { date: fmtDate(app.rejected_at) })}</div>}
               </div>
               {app.resume_path && (
                 <button className="btn" onClick={() => openResume(app.resume_path)}>
-                  Open resume (PDF)
+                  {t("Open resume (PDF)")}
                 </button>
               )}
             </div>
@@ -159,7 +161,7 @@ export default function ApplicationPage() {
 
           <div className="card">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-semibold">Application status</h2>
+              <h2 className="font-semibold">{t("Application status")}</h2>
               <StatusBadge status={app.status} />
             </div>
             <div className="flex flex-wrap gap-2">
@@ -169,7 +171,7 @@ export default function ApplicationPage() {
                   onClick={() => setStatus(s.key)}
                   className={app.status === s.key ? "btn" : "btn-secondary"}
                 >
-                  {s.label}
+                  {t(s.label)}
                 </button>
               ))}
               <button
@@ -183,22 +185,22 @@ export default function ApplicationPage() {
                     : "btn-danger-outline"
                 }
               >
-                Not selected
+                {t("Not selected")}
               </button>
             </div>
 
             {app.status === "rejected" && !rejecting && (
               <div className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">
-                <div className="font-medium">Reason shown to the student</div>
-                <div className="mt-1 whitespace-pre-line">{app.rejection_reason || "No reason given."}</div>
+                <div className="font-medium">{t("Reason shown to the student")}</div>
+                <div className="mt-1 whitespace-pre-line">{app.rejection_reason ? translateKnown(lang, app.rejection_reason) : t("No reason given.")}</div>
               </div>
             )}
 
             {rejecting && (
               <div className="mt-4 rounded-lg border border-red-200 bg-red-50/50 p-3">
-                <div className="text-sm font-medium">Why is this candidate not selected?</div>
+                <div className="text-sm font-medium">{t("Why is this candidate not selected?")}</div>
                 <p className="mt-1 text-xs text-stone-500">
-                  The student sees this reason in the app. A short, honest answer helps them improve.
+                  {t("The student sees this reason in the app. A short, honest answer helps them improve.")}
                 </p>
                 <div className="mt-3 flex flex-col gap-2">
                   {REJECTION_REASONS.map((r) => (
@@ -207,10 +209,10 @@ export default function ApplicationPage() {
                         type="radio"
                         name="reason"
                         className="mt-1"
-                        checked={reason === r}
-                        onChange={() => setReason(r)}
+                        checked={reason === t(r)}
+                        onChange={() => setReason(t(r))}
                       />
-                      <span>{r}</span>
+                      <span>{t(r)}</span>
                     </label>
                   ))}
                 </div>
@@ -220,28 +222,28 @@ export default function ApplicationPage() {
                   maxLength={500}
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder="Or write your own reason, for example what skill to improve."
+                  placeholder={t("Or write your own reason, for example what skill to improve.")}
                 />
                 <div className="mt-2 flex gap-2">
                   <button className="btn-danger" onClick={reject}>
-                    Send answer to student
+                    {t("Send answer to student")}
                   </button>
                   <button className="btn-secondary" onClick={() => setRejecting(false)}>
-                    Cancel
+                    {t("Cancel")}
                   </button>
                 </div>
               </div>
             )}
-            <label className="label mt-4">Note shown to the student (optional)</label>
+            <label className="label mt-4">{t("Note shown to the student (optional)")}</label>
             <textarea
               className="input"
               rows={2}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="For example: we will invite you to an interview next week."
+              placeholder={t("For example: we will invite you to an interview next week.")}
             />
             <button className="btn-secondary mt-2" onClick={saveNote}>
-              {saved ? "Saved ✓" : "Save note"}
+              {saved ? t("Saved ✓") : t("Save note")}
             </button>
             {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
           </div>
@@ -251,7 +253,7 @@ export default function ApplicationPage() {
           <Chat
             applicationId={id}
             myId={session.user.id}
-            otherLabel={p.full_name || "the candidate"}
+            otherLabel={p.full_name || t("the candidate")}
             onSent={onSent}
           />
         )}

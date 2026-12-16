@@ -5,9 +5,11 @@ import { supabase } from "@/lib/supabase";
 import { useEmployer } from "@/lib/employer-context";
 import { STAGES, initials, splitSkills } from "@/lib/constants";
 import { openResume } from "@/lib/resume";
+import { useT } from "@/lib/i18n";
 
 function Candidates() {
   const { session } = useEmployer();
+  const { t } = useT();
   const params = useSearchParams();
   const [people, setPeople] = useState<any[]>([]);
   const [vacancies, setVacancies] = useState<any[]>([]);
@@ -56,35 +58,38 @@ function Candidates() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">Find candidates</h1>
+      <h1 className="text-2xl font-bold">{t("Find candidates")}</h1>
       <p className="mt-1 text-sm text-stone-600">
-        Students who chose to be visible to employers, plus people who applied to your vacancies. Pick one of your
-        vacancies to rank candidates by skill match.
+        {t(
+          "Students who chose to be visible to employers, plus people who applied to your vacancies. Pick one of your vacancies to rank candidates by skill match."
+        )}
       </p>
 
       <div className="card mt-5 grid gap-3 sm:grid-cols-3">
         <div>
-          <label className="label">Search</label>
+          <label className="label">{t("Search")}</label>
           <input
             className="input"
-            placeholder="Name, skill or university"
+            placeholder={t("Name, skill or university")}
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
         </div>
         <div>
-          <label className="label">Study stage</label>
+          <label className="label">{t("Study stage")}</label>
           <select className="input" value={stage} onChange={(e) => setStage(e.target.value)}>
-            <option value="">Any</option>
+            <option value="">{t("Any")}</option>
             {STAGES.map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>
+                {t(s)}
+              </option>
             ))}
           </select>
         </div>
         <div>
-          <label className="label">Rank for my vacancy</label>
+          <label className="label">{t("Rank for my vacancy")}</label>
           <select className="input" value={vacancyId} onChange={(e) => setVacancyId(e.target.value)}>
-            <option value="">No ranking</option>
+            <option value="">{t("No ranking")}</option>
             {vacancies.map((v) => (
               <option key={v.id} value={v.id}>
                 {v.title}
@@ -95,7 +100,7 @@ function Candidates() {
       </div>
 
       <p className="mb-3 mt-5 text-sm text-stone-500">
-        {loading ? "Loading…" : `${list.length} ${list.length === 1 ? "candidate" : "candidates"}`}
+        {loading ? t("Loading…") : t("Candidates: {n}", { n: list.length })}
       </p>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -109,16 +114,16 @@ function Candidates() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="truncate font-semibold">{p.full_name || "Student"}</div>
+                    <div className="truncate font-semibold">{p.full_name || t("Student")}</div>
                     {wanted.length > 0 && (
                       <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">
-                        {p.match} of {wanted.length} skills
+                        {t("{a} of {b} skills", { a: p.match, b: wanted.length })}
                       </span>
                     )}
                   </div>
                   {p.headline && <div className="text-sm">{p.headline}</div>}
                   <div className="text-xs text-stone-500">
-                    {[p.university, p.study_year, p.city].filter(Boolean).join(" · ")}
+                    {[p.university, p.study_year && t(p.study_year), p.city].filter(Boolean).join(" · ")}
                   </div>
                 </div>
               </div>
@@ -146,12 +151,12 @@ function Candidates() {
               <div className="mt-4 flex gap-3 text-sm">
                 {p.resume_path && (
                   <button className="text-brand underline" onClick={() => openResume(p.resume_path)}>
-                    View resume
+                    {t("View resume")}
                   </button>
                 )}
                 {p.email && (
                   <a className="text-brand underline" href={`mailto:${p.email}`}>
-                    Email
+                    {t("Email")}
                   </a>
                 )}
               </div>
@@ -162,7 +167,7 @@ function Candidates() {
 
       {!loading && list.length === 0 && (
         <p className="text-sm text-stone-500">
-          No candidates yet. Students appear here when they turn on “Visible to employers” in their profile.
+          {t("No candidates yet. Students appear here when they turn on “Visible to employers” in their profile.")}
         </p>
       )}
     </div>
@@ -171,7 +176,7 @@ function Candidates() {
 
 export default function CandidatesPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-sm text-stone-500">…</p>}>
       <Candidates />
     </Suspense>
   );

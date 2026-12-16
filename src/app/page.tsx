@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { useEmployer } from "@/lib/employer-context";
 import { fmtDate } from "@/lib/constants";
 import StatusBadge from "@/components/StatusBadge";
+import { useT } from "@/lib/i18n";
 
 function Stat({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
   return (
@@ -18,6 +19,7 @@ function Stat({ label, value, hint }: { label: string; value: string | number; h
 
 export default function Dashboard() {
   const { session, profile } = useEmployer();
+  const { t } = useT();
   const [vacancies, setVacancies] = useState<any[]>([]);
   const [apps, setApps] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -47,38 +49,38 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">Welcome, {profile?.company_name || profile?.full_name}</h1>
-      <p className="mt-1 text-sm text-stone-600">Your hiring overview on Stazhka.</p>
+      <h1 className="text-2xl font-bold">{t("Welcome, {name}", { name: profile?.company_name || profile?.full_name })}</h1>
+      <p className="mt-1 text-sm text-stone-600">{t("Your hiring overview on Stazhka.")}</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Open vacancies" value={open} />
-        <Stat label="Applications" value={apps.length} />
-        <Stat label="Waiting for you" value={waiting} hint="New, not opened yet" />
-        <Stat label="Reply rate" value={`${rate}%`} hint="Replied or gave a clear answer" />
+        <Stat label={t("Open vacancies")} value={open} />
+        <Stat label={t("Applications")} value={apps.length} />
+        <Stat label={t("Waiting for you")} value={waiting} hint={t("New, not opened yet")} />
+        <Stat label={t("Reply rate")} value={`${rate}%`} hint={t("Replied or gave a clear answer")} />
       </div>
 
       <div className="mt-8 flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Latest applications</h2>
+        <h2 className="text-lg font-semibold">{t("Latest applications")}</h2>
         <Link href="/vacancies/new" className="btn">
-          Post a vacancy
+          {t("Post a vacancy")}
         </Link>
       </div>
 
       <div className="card mt-3 overflow-x-auto p-0">
         {loading ? (
-          <p className="p-5 text-sm text-stone-500">Loading…</p>
+          <p className="p-5 text-sm text-stone-500">{t("Loading…")}</p>
         ) : apps.length === 0 ? (
           <p className="p-5 text-sm text-stone-500">
-            No applications yet. Post a vacancy and students will start applying from the app.
+            {t("No applications yet. Post a vacancy and students will start applying from the app.")}
           </p>
         ) : (
           <table className="w-full">
             <thead className="border-b border-stone-200">
               <tr>
-                <th className="th">Candidate</th>
-                <th className="th">Role</th>
-                <th className="th">Applied</th>
-                <th className="th">Status</th>
+                <th className="th">{t("Candidate")}</th>
+                <th className="th">{t("Role")}</th>
+                <th className="th">{t("Applied")}</th>
+                <th className="th">{t("Status")}</th>
                 <th className="th" />
               </tr>
             </thead>
@@ -86,9 +88,9 @@ export default function Dashboard() {
               {apps.slice(0, 8).map((a) => (
                 <tr key={a.id}>
                   <td className="td">
-                    <div className="font-medium">{a.profiles?.full_name || "Student"}</div>
+                    <div className="font-medium">{a.profiles?.full_name || t("Student")}</div>
                     <div className="text-xs text-stone-500">
-                      {[a.profiles?.university, a.profiles?.study_year].filter(Boolean).join(" · ")}
+                      {[a.profiles?.university, a.profiles?.study_year && t(a.profiles.study_year)].filter(Boolean).join(" · ")}
                     </div>
                   </td>
                   <td className="td">{a.vacancies?.title}</td>
@@ -98,7 +100,7 @@ export default function Dashboard() {
                   </td>
                   <td className="td text-right">
                     <Link href={`/applications/${a.id}`} className="text-brand underline">
-                      Open
+                      {t("Open")}
                     </Link>
                   </td>
                 </tr>

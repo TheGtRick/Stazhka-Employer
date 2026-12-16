@@ -4,9 +4,11 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useEmployer } from "@/lib/employer-context";
 import { fmtDate } from "@/lib/constants";
+import { useT } from "@/lib/i18n";
 
 export default function VacanciesPage() {
   const { session } = useEmployer();
+  const { t } = useT();
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -33,25 +35,25 @@ export default function VacanciesPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Vacancies</h1>
+        <h1 className="text-2xl font-bold">{t("Vacancies")}</h1>
         <Link href="/vacancies/new" className="btn">
-          Post a vacancy
+          {t("Post a vacancy")}
         </Link>
       </div>
 
       <div className="card mt-5 overflow-x-auto p-0">
         {loading ? (
-          <p className="p-5 text-sm text-stone-500">Loading…</p>
+          <p className="p-5 text-sm text-stone-500">{t("Loading…")}</p>
         ) : rows.length === 0 ? (
-          <p className="p-5 text-sm text-stone-500">You have not posted any vacancies yet.</p>
+          <p className="p-5 text-sm text-stone-500">{t("You have not posted any vacancies yet.")}</p>
         ) : (
           <table className="w-full">
             <thead className="border-b border-stone-200">
               <tr>
-                <th className="th">Role</th>
-                <th className="th">Posted</th>
-                <th className="th">Applicants</th>
-                <th className="th">Visibility</th>
+                <th className="th">{t("Role")}</th>
+                <th className="th">{t("Posted")}</th>
+                <th className="th">{t("Applicants")}</th>
+                <th className="th">{t("Visibility")}</th>
                 <th className="th" />
               </tr>
             </thead>
@@ -61,7 +63,7 @@ export default function VacanciesPage() {
                   <td className="td">
                     <div className="font-medium">{v.title}</div>
                     <div className="text-xs capitalize text-stone-500">
-                      {v.type} · {v.category}
+                      {t(v.type)} · {v.category ? t(v.category) : ""}
                     </div>
                   </td>
                   <td className="td">{fmtDate(v.created_at)}</td>
@@ -72,18 +74,18 @@ export default function VacanciesPage() {
                         v.is_active ? "bg-emerald-100 text-emerald-800" : "bg-stone-100 text-stone-600"
                       }`}
                     >
-                      {v.is_active ? "Live" : "Hidden"}
+                      {v.is_active ? t("Live") : t("Hidden")}
                     </span>
                   </td>
                   <td className="td space-x-3 text-right">
                     <Link href={`/vacancies/${v.id}`} className="text-brand underline">
-                      Applicants
+                      {t("Applicants")}
                     </Link>
                     <Link href={`/vacancies/${v.id}/edit`} className="text-brand underline">
-                      Edit
+                      {t("Edit")}
                     </Link>
                     <button className="text-stone-500 underline" onClick={() => toggle(v)}>
-                      {v.is_active ? "Hide" : "Show"}
+                      {v.is_active ? t("Hide") : t("Show")}
                     </button>
                   </td>
                 </tr>

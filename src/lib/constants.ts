@@ -19,6 +19,8 @@ export const EXPERIENCE_LEVELS = [
 
 export const STAGES = ["1st year", "2nd year", "3rd year", "4th year", "Recent graduate", "Graduate"];
 
+import { currentLocale } from "./i18n";
+
 export const splitSkills = (s?: string | null): string[] =>
   (s ?? "")
     .split(",")
@@ -26,7 +28,7 @@ export const splitSkills = (s?: string | null): string[] =>
     .filter(Boolean);
 
 export const fmtDate = (d: string) =>
-  new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  new Date(d).toLocaleDateString(currentLocale(), { day: "numeric", month: "short", year: "numeric" });
 
 export const initials = (name?: string | null) =>
   (name ?? "")
@@ -45,7 +47,7 @@ export const BEGINNER_REASONS = [
 ];
 
 export const fmtDateTime = (d: string) =>
-  new Date(d).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  new Date(d).toLocaleString(currentLocale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 // Ready-made reasons for "Not selected". The student sees the reason, so keep it kind and useful.
 export const REJECTION_REASONS = [
