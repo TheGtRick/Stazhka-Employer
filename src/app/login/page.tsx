@@ -18,6 +18,47 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
+  const [invite, setInvite] = useState("");
+  const [inviteState, setInviteState] = useState<"none" | "checking" | "valid" | "invalid">("none");
+  const [inviteCompany, setInviteCompany] = useState<string | null>(null);
+
+  // A link like /login?invite=STZ-XXXX-... opens the signup form with the code filled in.
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("invite");
+    if (code) {
+      setMode("signup");
+      setInvite(code.trim().toUpperCase());
+    }
+  }, []);
+
+  // Check the code on the server (only says valid or not, and the company name).
+  useEffect(() => {
+    const code = invite.trim();
+    if (!code) {
+      setInviteState("none");
+      setInviteCompany(null);
+      return;
+    }
+    setInviteState("checking");
+    let active = true;
+    const timer = setTimeout(async () => {
+      const { data, error } = await supabase.rpc("check_company_invite", { p_code: code });
+      if (!active) return;
+      const row = Array.isArray(data) ? data[0] : null;
+      if (error || !row?.valid) {
+        setInviteState("invalid");
+        setInviteCompany(null);
+      } else {
+        setInviteState("valid");
+        setInviteCompany(row.company_name ?? null);
+        if (row.company_name) setCompany(row.company_name);
+      }
+    }, 400);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [invite]);
 
   useEffect(() => {
     if (session && profile) router.replace("/");
@@ -32,7 +73,14 @@ export default function LoginPage() {
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password,
-        options: { data: { role: "employer", company_name: company.trim(), full_name: name.trim() } },
+        options: {
+          data: {
+            role: "employer",
+            company_name: company.trim(),
+            full_name: name.trim(),
+            ...(invite.trim() ? { invite_code: invite.trim().toUpperCase() } : {}),
+          },
+        },
       });
       if (error) setError(error.message);
       else if (!data.session) setInfo(t("Account created. Check your email to confirm it, then sign in."));
@@ -67,11 +115,23 @@ export default function LoginPage() {
         <LangSwitcher className="absolute right-6 top-6 z-10" />
         <form onSubmit={submit} className="card relative z-10 w-full max-w-sm space-y-3 shadow-lg">
           <h2 className="text-xl font-bold">{mode === "login" ? t("Employer sign in") : t("Register your company")}</h2>
+          {mode === "signup" && inviteState === "valid" && (
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+              <b>{t("You were invited to Stazhka.")}</b>{" "}
+              {t("Your company will be verified right away, no documents needed.")}
+            </div>
+          )}
           {mode === "signup" && (
             <>
               <div>
                 <label className="label">{t("Company name")}</label>
-                <input className="input" value={company} onChange={(e) => setCompany(e.target.value)} required />
+                <input
+                  className="input disabled:bg-stone-100 disabled:text-stone-600"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  disabled={inviteState === "valid" && !!inviteCompany}
+                  required
+                />
               </div>
               <div>
                 <label className="label">{t("Your name")}</label>
@@ -100,6 +160,23 @@ export default function LoginPage() {
               required
             />
           </div>
+          {mode === "signup" && (
+            <div>
+              <label className="label">{t("Invitation code (optional)")}</label>
+              <input
+                className="input font-mono"
+                placeholder="STZ-XXXX-XXXX-XXXX-XXXX"
+                value={invite}
+                onChange={(e) => setInvite(e.target.value.toUpperCase())}
+              />
+              {inviteState === "checking" && <p className="mt-1 text-xs text-stone-500">{t("Checking the code…")}</p>}
+              {inviteState === "invalid" && (
+                <p className="mt-1 text-xs text-amber-700">
+                  {t("This invitation is not valid, already used or expired. You can still register and verify your company the usual way.")}
+                </p>
+              )}
+            </div>
+          )}
           {error && <p className="text-sm text-red-600">{error}</p>}
           {info && <p className="text-sm text-emerald-700">{info}</p>}
           <button className="btn w-full" disabled={busy}>

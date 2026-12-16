@@ -120,7 +120,7 @@ export default function VerificationPage() {
         <p className="mt-1 text-sm">{t(st.text)}</p>
         {profile.verification_note && (
           <p className="mt-2 text-sm">
-            <b>{t("Note from the reviewer:")}</b> {profile.verification_note}
+            <b>{t("Note from the reviewer:")}</b> {t(profile.verification_note)}
           </p>
         )}
       </div>

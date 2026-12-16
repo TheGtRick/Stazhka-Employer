@@ -222,4 +222,10 @@ export const ru: Record<string, string> = {
   "The AI is temporarily unavailable. Please try again in a minute 😔": "ИИ временно недоступен. Попробуйте через минуту 😔",
   "Could not translate right now. Please try again a bit later 😔": "Не удалось перевести. Попробуйте чуть позже 😔",
   "Try again": "Повторить",
+  "You were invited to Stazhka.": "Вас пригласили в Stazhka.",
+  "Your company will be verified right away, no documents needed.": "Компания будет подтверждена сразу, документы не нужны.",
+  "Invitation code (optional)": "Код приглашения (необязательно)",
+  "Checking the code…": "Проверяем код…",
+  "This invitation is not valid, already used or expired. You can still register and verify your company the usual way.": "Приглашение недействительно, уже использовано или истекло. Вы всё равно можете зарегистрироваться и пройти проверку компании обычным способом.",
+  "Verified by a Stazhka invitation.": "Компания подтверждена по приглашению Stazhka.",
 };
