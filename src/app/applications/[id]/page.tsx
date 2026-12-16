@@ -176,7 +176,7 @@ export default function ApplicationPage() {
               ))}
               <button
                 onClick={() => {
-                  setReason(app.rejection_reason ?? "");
+                  setReason(app.rejection_reason ? translateKnown(lang, app.rejection_reason) : "");
                   setRejecting(true);
                 }}
                 className={
