@@ -31,6 +31,7 @@ export interface Profile {
   email: string | null;
   role: "student" | "employer";
   full_name: string | null;
+  avatar_url?: string | null;
   headline: string | null;
   about: string | null;
   university: string | null;

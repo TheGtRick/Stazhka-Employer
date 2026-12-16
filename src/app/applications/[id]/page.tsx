@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useEmployer } from "@/lib/employer-context";
-import { REJECTION_REASONS, fmtDate, initials, splitSkills } from "@/lib/constants";
+import { REJECTION_REASONS, fmtDate, splitSkills } from "@/lib/constants";
+import Avatar from "@/components/Avatar";
 import { openResume } from "@/lib/resume";
 import type { AppStatus } from "@/lib/types";
 import Chat from "@/components/Chat";
@@ -115,9 +116,7 @@ export default function ApplicationPage() {
         <div className="space-y-4">
           <div className="card">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-light text-lg font-bold text-brand-dark">
-                {initials(p.full_name)}
-              </div>
+              <Avatar name={p.full_name} url={p.avatar_url} className="h-14 w-14 text-lg" />
               <div className="min-w-0">
                 <h1 className="text-xl font-bold">{p.full_name || t("Student")}</h1>
                 {p.headline && <p className="text-sm">{p.headline}</p>}
