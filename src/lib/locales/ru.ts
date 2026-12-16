@@ -210,4 +210,10 @@ export const ru: Record<string, string> = {
   "Save note": "Сохранить заметку",
   "the candidate": "кандидат",
   "Could not open the file.": "Не удалось открыть файл.",
+  "Reminder: I applied on {date} and I am still waiting for a reply. Thank you!": "Напоминание: я откликнулся(-ась) {date} и всё ещё жду ответа. Спасибо!",
+  "Show original": "Показать оригинал",
+  "Translate": "Перевести",
+  "Translating…": "Перевод…",
+  "Translated by AI": "Переведено ИИ",
+  "Translation is not available yet.": "Перевод пока недоступен.",
 };
