@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useEmployer } from "@/lib/employer-context";
 import { LangSwitcher, useT } from "@/lib/i18n";
+import { checkPassword } from "@/lib/password";
+import PasswordStrength from "@/components/PasswordStrength";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -64,8 +66,14 @@ export default function LoginPage() {
     if (session && profile) router.replace("/");
   }, [session, profile, router]);
 
+  const pwCheck = checkPassword(password, [email.split("@")[0], company.trim(), name.trim()]);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (mode === "signup" && pwCheck.strength === "weak") {
+      setError(t("The password is too weak. Make it longer and add a number, a capital letter or a symbol."));
+      return;
+    }
     setBusy(true);
     setError("");
     setInfo("");
@@ -154,11 +162,13 @@ export default function LoginPage() {
             <input
               className="input"
               type="password"
-              minLength={6}
+              minLength={mode === "signup" ? 8 : 6}
+              autoComplete={mode === "signup" ? "new-password" : "current-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+            {mode === "signup" && password.length > 0 && <PasswordStrength check={pwCheck} />}
           </div>
           {mode === "signup" && (
             <div>
