@@ -210,4 +210,10 @@ export const kk: Record<string, string> = {
   "Save note": "Ескертпені сақтау",
   "the candidate": "үміткер",
   "Could not open the file.": "Файлды ашу мүмкін болмады.",
+  "Reminder: I applied on {date} and I am still waiting for a reply. Thank you!": "Еске салу: мен {date} өтінім бердім және әлі жауап күтіп жүрмін. Рахмет!",
+  "Show original": "Түпнұсқаны көрсету",
+  "Translate": "Аудару",
+  "Translating…": "Аударылуда…",
+  "Translated by AI": "ЖИ аударды",
+  "Translation is not available yet.": "Аударма әзірге қолжетімсіз.",
 };

@@ -8,6 +8,7 @@ import { REJECTION_REASONS, fmtDate, initials, splitSkills } from "@/lib/constan
 import { openResume } from "@/lib/resume";
 import type { AppStatus } from "@/lib/types";
 import Chat from "@/components/Chat";
+import Translatable from "@/components/Translatable";
 import StatusBadge from "@/components/StatusBadge";
 import { translateKnown, useT } from "@/lib/i18n";
 
@@ -131,7 +132,11 @@ export default function ApplicationPage() {
               </div>
             </div>
 
-            {p.about && <p className="mt-4 whitespace-pre-line text-sm text-stone-700">{p.about}</p>}
+            {p.about && (
+              <div className="mt-4">
+                <Translatable text={p.about} className="whitespace-pre-line text-sm text-stone-700" />
+              </div>
+            )}
 
             {skills.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">

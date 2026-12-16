@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import type { Message } from "@/lib/types";
-import { useT } from "@/lib/i18n";
+import { translateMessage, useT } from "@/lib/i18n";
+import Translatable from "@/components/Translatable";
 import { fmtDateTime } from "@/lib/constants";
 
 export default function Chat({
@@ -16,7 +17,7 @@ export default function Chat({
   otherLabel: string;
   onSent?: () => void;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -82,7 +83,11 @@ export default function Chat({
                   mine ? "bg-brand text-white" : "border border-stone-200 bg-white"
                 }`}
               >
-                {m.body}
+                {mine || translateMessage(lang, m.body) !== m.body ? (
+                  translateMessage(lang, m.body)
+                ) : (
+                  <Translatable text={m.body} />
+                )}
               </div>
               <div className="mt-0.5 text-[10px] text-stone-400">
                 {fmtDateTime(m.created_at)}
