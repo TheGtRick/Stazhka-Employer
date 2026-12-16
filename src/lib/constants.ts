@@ -46,3 +46,11 @@ export const BEGINNER_REASONS = [
 
 export const fmtDateTime = (d: string) =>
   new Date(d).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+// Ready-made reasons for "Not selected". The student sees the reason, so keep it kind and useful.
+export const REJECTION_REASONS = [
+  "We chose a candidate whose skills match this role more closely.",
+  "The position has already been filled.",
+  "We need someone available for more hours or a different schedule.",
+  "We are looking for different skills for this role right now.",
+];

@@ -41,7 +41,8 @@ export default function Dashboard() {
 
   const open = vacancies.filter((v) => v.is_active).length;
   const waiting = apps.filter((a) => a.status === "sent").length;
-  const replied = apps.filter((a) => a.status === "replied").length;
+  // A clear "not selected" is also an answer: students are not left waiting.
+  const replied = apps.filter((a) => a.status === "replied" || a.status === "rejected").length;
   const rate = apps.length ? Math.round((replied / apps.length) * 100) : 0;
 
   return (
@@ -53,7 +54,7 @@ export default function Dashboard() {
         <Stat label="Open vacancies" value={open} />
         <Stat label="Applications" value={apps.length} />
         <Stat label="Waiting for you" value={waiting} hint="New, not opened yet" />
-        <Stat label="Reply rate" value={`${rate}%`} hint="Students see this promise kept" />
+        <Stat label="Reply rate" value={`${rate}%`} hint="Replied or gave a clear answer" />
       </div>
 
       <div className="mt-8 flex items-center justify-between">
