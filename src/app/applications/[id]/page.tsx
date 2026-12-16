@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useEmployer } from "@/lib/employer-context";
-import { fmtDate, initials, splitSkills } from "@/lib/constants";
+import { REJECTION_REASONS, fmtDate, initials, splitSkills } from "@/lib/constants";
 import { openResume } from "@/lib/resume";
 import type { AppStatus } from "@/lib/types";
 import Chat from "@/components/Chat";
@@ -23,6 +23,8 @@ export default function ApplicationPage() {
   const [note, setNote] = useState("");
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [rejecting, setRejecting] = useState(false);
+  const [reason, setReason] = useState("");
 
   const load = useCallback(async () => {
     const { data, error } = await supabase
@@ -48,8 +50,35 @@ export default function ApplicationPage() {
   }, [load]);
 
   async function setStatus(status: AppStatus) {
-    await supabase.from("applications").update({ status }).eq("id", id);
-    setApp((a: any) => ({ ...a, status }));
+    const { error } = await supabase.from("applications").update({ status }).eq("id", id);
+    if (error) {
+      setError(error.message);
+      return;
+    }
+    setError("");
+    setRejecting(false);
+    // The database clears the reason when the status is no longer "rejected".
+    setApp((a: any) => ({ ...a, status, ...(status !== "rejected" ? { rejection_reason: null, rejected_at: null } : {}) }));
+  }
+
+  // "Not selected" always comes with a reason, so the student is not left guessing.
+  async function reject() {
+    const text = reason.trim();
+    if (!text) {
+      setError("Pick or write a short reason. The student will see it.");
+      return;
+    }
+    const { error } = await supabase
+      .from("applications")
+      .update({ status: "rejected", rejection_reason: text.slice(0, 500) })
+      .eq("id", id);
+    if (error) {
+      setError(error.message);
+      return;
+    }
+    setError("");
+    setRejecting(false);
+    setApp((a: any) => ({ ...a, status: "rejected", rejection_reason: text, rejected_at: a.rejected_at ?? new Date().toISOString() }));
   }
 
   async function saveNote() {
@@ -63,7 +92,8 @@ export default function ApplicationPage() {
 
   // Replying in the chat marks the application as replied.
   async function onSent() {
-    if (app && app.status !== "replied") await setStatus("replied");
+    // A chat message after "Not selected" does not undo the decision.
+    if (app && app.status !== "replied" && app.status !== "rejected") await setStatus("replied");
   }
 
   if (error && !app) return <p className="text-sm text-red-600">{error}</p>;
@@ -117,6 +147,7 @@ export default function ApplicationPage() {
                 <div className="text-xs text-stone-500">Applied {fmtDate(app.created_at)}</div>
                 {app.viewed_at && <div className="text-xs text-stone-500">Viewed {fmtDate(app.viewed_at)}</div>}
                 {app.replied_at && <div className="text-xs text-stone-500">Replied {fmtDate(app.replied_at)}</div>}
+                {app.rejected_at && <div className="text-xs text-stone-500">Not selected {fmtDate(app.rejected_at)}</div>}
               </div>
               {app.resume_path && (
                 <button className="btn" onClick={() => openResume(app.resume_path)}>
@@ -131,7 +162,7 @@ export default function ApplicationPage() {
               <h2 className="font-semibold">Application status</h2>
               <StatusBadge status={app.status} />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {STATUSES.map((s) => (
                 <button
                   key={s.key}
@@ -141,7 +172,66 @@ export default function ApplicationPage() {
                   {s.label}
                 </button>
               ))}
+              <button
+                onClick={() => {
+                  setReason(app.rejection_reason ?? "");
+                  setRejecting(true);
+                }}
+                className={
+                  app.status === "rejected"
+                    ? "btn-danger"
+                    : "btn-danger-outline"
+                }
+              >
+                Not selected
+              </button>
             </div>
+
+            {app.status === "rejected" && !rejecting && (
+              <div className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">
+                <div className="font-medium">Reason shown to the student</div>
+                <div className="mt-1 whitespace-pre-line">{app.rejection_reason || "No reason given."}</div>
+              </div>
+            )}
+
+            {rejecting && (
+              <div className="mt-4 rounded-lg border border-red-200 bg-red-50/50 p-3">
+                <div className="text-sm font-medium">Why is this candidate not selected?</div>
+                <p className="mt-1 text-xs text-stone-500">
+                  The student sees this reason in the app. A short, honest answer helps them improve.
+                </p>
+                <div className="mt-3 flex flex-col gap-2">
+                  {REJECTION_REASONS.map((r) => (
+                    <label key={r} className="flex cursor-pointer items-start gap-2 text-sm">
+                      <input
+                        type="radio"
+                        name="reason"
+                        className="mt-1"
+                        checked={reason === r}
+                        onChange={() => setReason(r)}
+                      />
+                      <span>{r}</span>
+                    </label>
+                  ))}
+                </div>
+                <textarea
+                  className="input mt-3"
+                  rows={2}
+                  maxLength={500}
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                  placeholder="Or write your own reason, for example what skill to improve."
+                />
+                <div className="mt-2 flex gap-2">
+                  <button className="btn-danger" onClick={reject}>
+                    Send answer to student
+                  </button>
+                  <button className="btn-secondary" onClick={() => setRejecting(false)}>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
             <label className="label mt-4">Note shown to the student (optional)</label>
             <textarea
               className="input"

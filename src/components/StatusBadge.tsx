@@ -2,12 +2,14 @@ const STYLES: Record<string, string> = {
   sent: "bg-stone-100 text-stone-700",
   viewed: "bg-amber-100 text-amber-800",
   replied: "bg-emerald-100 text-emerald-800",
+  rejected: "bg-red-100 text-red-700",
 };
 
 const LABELS: Record<string, string> = {
   sent: "New",
   viewed: "Viewed",
   replied: "Replied",
+  rejected: "Not selected",
 };
 
 export default function StatusBadge({ status }: { status: string }) {
