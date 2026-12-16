@@ -3,7 +3,8 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useEmployer } from "@/lib/employer-context";
-import { STAGES, initials, splitSkills } from "@/lib/constants";
+import { STAGES, splitSkills } from "@/lib/constants";
+import Avatar from "@/components/Avatar";
 import { openResume } from "@/lib/resume";
 import { useT } from "@/lib/i18n";
 
@@ -23,7 +24,7 @@ function Candidates() {
     (async () => {
       const p = await supabase
         .from("profiles")
-        .select("id,full_name,headline,about,university,study_year,city,skills,resume_path,resume_name,email")
+        .select("id,full_name,headline,about,university,study_year,city,skills,resume_path,resume_name,email,avatar_url")
         .eq("role", "student");
       const v = await supabase
         .from("vacancies")
@@ -109,9 +110,7 @@ function Candidates() {
           return (
             <div key={p.id} className="card">
               <div className="flex items-start gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-light font-bold text-brand-dark">
-                  {initials(p.full_name)}
-                </div>
+                <Avatar name={p.full_name} url={p.avatar_url} className="h-11 w-11" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="truncate font-semibold">{p.full_name || t("Student")}</div>
