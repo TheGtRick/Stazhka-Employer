@@ -19,9 +19,9 @@ export async function translateText(text: string, target: "en" | "ru" | "kk"): P
     } catch {}
   } else if ((data as any)?.error) msg = (data as any).error;
   if (msg) {
-    // An older cv-ai function does not know "translate" and answers "Write a message first."
-    if (/Write a message first/i.test(msg)) msg = translate(currentLang(), "Translation is not available yet.");
-    throw new Error(msg);
+    // The raw error (model names, JSON, status codes) goes to the console only.
+    console.warn("Translate failed:", msg);
+    throw new Error(translate(currentLang(), "Could not translate right now. Please try again a bit later 😔"));
   }
   const reply = String((data as any)?.reply ?? "");
   cache.set(key, reply);
