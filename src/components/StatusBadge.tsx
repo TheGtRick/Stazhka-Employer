@@ -1,3 +1,6 @@
+"use client";
+import { useT } from "@/lib/i18n";
+
 const STYLES: Record<string, string> = {
   sent: "bg-stone-100 text-stone-700",
   viewed: "bg-amber-100 text-amber-800",
@@ -13,9 +16,10 @@ const LABELS: Record<string, string> = {
 };
 
 export default function StatusBadge({ status }: { status: string }) {
+  const { t } = useT();
   return (
     <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STYLES[status] ?? STYLES.sent}`}>
-      {LABELS[status] ?? status}
+      {LABELS[status] ? t(LABELS[status]) : status}
     </span>
   );
 }

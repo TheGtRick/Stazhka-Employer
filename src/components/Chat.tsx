@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import type { Message } from "@/lib/types";
+import { useT } from "@/lib/i18n";
+import { fmtDateTime } from "@/lib/constants";
 
 export default function Chat({
   applicationId,
@@ -14,6 +16,7 @@ export default function Chat({
   otherLabel: string;
   onSent?: () => void;
 }) {
+  const { t } = useT();
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -63,11 +66,11 @@ export default function Chat({
 
   return (
     <div className="card flex h-[520px] flex-col p-0">
-      <div className="border-b border-stone-200 px-4 py-3 text-sm font-semibold">Chat with {otherLabel}</div>
+      <div className="border-b border-stone-200 px-4 py-3 text-sm font-semibold">{t("Chat with {name}", { name: otherLabel })}</div>
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
         {messages.length === 0 && (
           <p className="pt-10 text-center text-sm text-stone-500">
-            No messages yet. Write to the candidate to start the conversation.
+            {t("No messages yet. Write to the candidate to start the conversation.")}
           </p>
         )}
         {messages.map((m) => {
@@ -82,12 +85,7 @@ export default function Chat({
                 {m.body}
               </div>
               <div className="mt-0.5 text-[10px] text-stone-400">
-                {new Date(m.created_at).toLocaleString(undefined, {
-                  day: "numeric",
-                  month: "short",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
+                {fmtDateTime(m.created_at)}
               </div>
             </div>
           );
@@ -99,7 +97,7 @@ export default function Chat({
         <textarea
           className="input h-10 resize-none"
           rows={1}
-          placeholder="Write a message… (Enter to send)"
+          placeholder={t("Write a message… (Enter to send)")}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
@@ -110,7 +108,7 @@ export default function Chat({
           }}
         />
         <button className="btn" onClick={send} disabled={sending || !text.trim()}>
-          Send
+          {t("Send")}
         </button>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { LangProvider } from "@/lib/i18n";
 import { EmployerProvider } from "@/lib/employer-context";
 import Shell from "@/components/Shell";
 import { Analytics } from "@vercel/analytics/next";
@@ -13,9 +14,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <EmployerProvider>
-          <Shell>{children}</Shell>
-        </EmployerProvider>
+        <LangProvider>
+          <EmployerProvider>
+            <Shell>{children}</Shell>
+          </EmployerProvider>
+        </LangProvider>
         {/* Vercel Web Analytics: visits and pages. Turn it on in Vercel -> Project -> Analytics. */}
         <Analytics />
       </body>
