@@ -48,7 +48,14 @@ export default function Translatable({
         </button>
         {shown && <span className="opacity-60">{t("Translated by AI")}</span>}
       </div>
-      {error && <div className="mt-1 text-xs text-red-600">{error}</div>}
+      {error && !busy && (
+        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+          <span className="opacity-70">{error}</span>
+          <button type="button" className={`font-medium underline ${linkClassName}`} onClick={run}>
+            {t("Try again")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
