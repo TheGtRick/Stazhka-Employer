@@ -222,4 +222,10 @@ export const kk: Record<string, string> = {
   "The AI is temporarily unavailable. Please try again in a minute 😔": "ЖИ уақытша қолжетімсіз. Бір минуттан кейін қайталап көріңіз 😔",
   "Could not translate right now. Please try again a bit later 😔": "Қазір аудару мүмкін болмады. Сәл кейінірек қайталап көріңіз 😔",
   "Try again": "Қайталау",
+  "You were invited to Stazhka.": "Сізді Stazhka-ға шақырды.",
+  "Your company will be verified right away, no documents needed.": "Компания бірден расталады, құжаттар қажет емес.",
+  "Invitation code (optional)": "Шақыру коды (міндетті емес)",
+  "Checking the code…": "Код тексерілуде…",
+  "This invitation is not valid, already used or expired. You can still register and verify your company the usual way.": "Шақыру жарамсыз, қолданылған немесе мерзімі өткен. Бәрібір тіркеліп, компанияны әдеттегідей растай аласыз.",
+  "Verified by a Stazhka invitation.": "Компания Stazhka шақыруы бойынша расталды.",
 };
