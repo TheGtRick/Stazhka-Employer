@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { FormSideDecor, HiringIllustration, PanelPattern } from "@/components/LoginArt";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useEmployer } from "@/lib/employer-context";
@@ -44,7 +45,10 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-screen md:grid-cols-2">
-      <div className="hidden flex-col justify-center bg-brand p-12 text-white md:flex">
+      <div className="relative hidden flex-col justify-center overflow-hidden bg-brand p-12 text-white md:flex">
+        <PanelPattern />
+        <div className="relative z-10 mx-auto w-full max-w-xl">
+        <HiringIllustration className="mb-10 w-full max-w-lg drop-shadow-xl" />
         <div className="text-3xl font-bold">Stazhka</div>
         <h1 className="mt-6 text-2xl font-semibold leading-snug">
           {t("Meet motivated students and graduates who are ready for a first role.")}
@@ -55,11 +59,13 @@ export default function LoginPage() {
           <li>• {t("Chat with candidates and update their status")}</li>
           <li>• {t("Search the talent pool for suitable interns")}</li>
         </ul>
+        </div>
       </div>
 
-      <div className="relative flex items-center justify-center p-6">
-        <LangSwitcher className="absolute right-6 top-6" />
-        <form onSubmit={submit} className="card w-full max-w-sm space-y-3">
+      <div className="relative flex items-center justify-center overflow-hidden p-6">
+        <FormSideDecor />
+        <LangSwitcher className="absolute right-6 top-6 z-10" />
+        <form onSubmit={submit} className="card relative z-10 w-full max-w-sm space-y-3 shadow-lg">
           <h2 className="text-xl font-bold">{mode === "login" ? t("Employer sign in") : t("Register your company")}</h2>
           {mode === "signup" && (
             <>
