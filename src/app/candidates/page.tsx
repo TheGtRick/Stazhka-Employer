@@ -156,7 +156,7 @@ function Candidates() {
                 )}
                 {p.email && (
                   <a className="text-brand underline" href={`mailto:${p.email}`}>
-                    {t("Email")}
+                    {t("Send email")}
                   </a>
                 )}
               </div>
