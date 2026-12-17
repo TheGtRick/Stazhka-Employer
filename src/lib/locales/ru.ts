@@ -240,4 +240,7 @@ export const ru: Record<string, string> = {
   "A symbol, e.g. ! ? # %": "Символ, например ! ? # %",
   "12 characters or more for a strong password": "12 символов и больше для надёжного пароля",
   "The password is too weak. Make it longer and add a number, a capital letter or a symbol.": "Пароль слишком слабый. Сделайте его длиннее и добавьте цифру, заглавную букву или символ.",
+  "This confirmation link has already been used or has expired. If you already confirmed your email, just sign in.": "Ссылка подтверждения уже использована или устарела. Если вы уже подтвердили почту, просто войдите.",
+  "Could not confirm your email. Please try the link again or register again to get a new one.": "Не удалось подтвердить почту. Откройте ссылку ещё раз или зарегистрируйтесь заново, чтобы получить новую.",
+  "Your email is confirmed. You can sign in now.": "Почта подтверждена. Теперь можно войти.",
 };

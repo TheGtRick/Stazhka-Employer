@@ -240,4 +240,7 @@ export const kk: Record<string, string> = {
   "A symbol, e.g. ! ? # %": "Таңба, мысалы ! ? # %",
   "12 characters or more for a strong password": "Сенімді құпиясөз үшін 12 таңба не одан көп",
   "The password is too weak. Make it longer and add a number, a capital letter or a symbol.": "Құпиясөз тым әлсіз. Оны ұзартып, сан, бас әріп немесе таңба қосыңыз.",
+  "This confirmation link has already been used or has expired. If you already confirmed your email, just sign in.": "Растау сілтемесі қолданылған немесе мерзімі өткен. Поштаны растап қойсаңыз, жай ғана кіріңіз.",
+  "Could not confirm your email. Please try the link again or register again to get a new one.": "Поштаны растау мүмкін болмады. Сілтемені қайта ашыңыз немесе жаңасын алу үшін қайта тіркеліңіз.",
+  "Your email is confirmed. You can sign in now.": "Пошта расталды. Енді кіре аласыз.",
 };
