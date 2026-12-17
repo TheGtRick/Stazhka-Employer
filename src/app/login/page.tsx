@@ -24,6 +24,20 @@ export default function LoginPage() {
   const [inviteState, setInviteState] = useState<"none" | "checking" | "valid" | "invalid">("none");
   const [inviteCompany, setInviteCompany] = useState<string | null>(null);
 
+  // After the confirmation email link, Supabase adds the result to the address (#error=... or #access_token=...).
+  useEffect(() => {
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    if (hash.get("error_code") === "otp_expired") {
+      setError(t("This confirmation link has already been used or has expired. If you already confirmed your email, just sign in."));
+    } else if (hash.get("error")) {
+      setError(t("Could not confirm your email. Please try the link again or register again to get a new one."));
+    } else if (hash.get("access_token") && hash.get("type") === "signup") {
+      setInfo(t("Your email is confirmed. You can sign in now."));
+    }
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // A link like /login?invite=STZ-XXXX-... opens the signup form with the code filled in.
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get("invite");
@@ -82,6 +96,8 @@ export default function LoginPage() {
         email: email.trim(),
         password,
         options: {
+          // Bring employers back to this site after they confirm the email (not to the student app).
+          emailRedirectTo: `${window.location.origin}/login`,
           data: {
             role: "employer",
             company_name: company.trim(),
